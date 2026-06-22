@@ -2,10 +2,10 @@ Here's my lousy attempt at FAQ pages.
 
 ---
 
-### How can I update to a new version
+## How can I update to a new version
 Home Assistant should prompt you to update when a new version becomes available. This isn't "live", there will be some delay until this happens. You can also force-update via HACS -> Lynk & Co -> Update information / Redownload version
 
-### My integration stopped working
+## My integration stopped working
 This can have a lot of causes, but 99% of the time, it'll be due to an expired token that Home Assistant wasn't able to renew. This can have several causes (e.g. logging in to the actual mobile app or Lynk&Co revoking all tokens). The mobile app would prompt you to log in again.
 
 To confirm this is the case, check the Home Assistant logs in Settings -> System -> Logs and search for any Lynk&Co related logs containing either the message `401, message='Unauthorized'` or `Token refresh failed: 400`. If you see these, it means your access tokens are no longer valid.
