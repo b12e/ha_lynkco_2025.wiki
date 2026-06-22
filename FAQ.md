@@ -11,3 +11,5 @@ This can have a lot of causes, but 99% of the time, it'll be due to an expired t
 To confirm this is the case, check the Home Assistant logs in Settings -> System -> Logs and search for any Lynk&Co related logs containing either the message `401, message='Unauthorized'` or `Token refresh failed: 400`. If you see these, it means your access tokens are no longer valid.
 
 In order to solve this, you will need to remove your car from Home Assistant and go through the login flow again by adding it again. You can do so by going to Settings -> Devices & services -> Lynk&Co -> 3 dots -> Delete, and then you can re-add Lynk&Co again as integration from the same page by going through the login flow again.
+
+If there are other logs related to the Lynk&Co integration and you don't see a 401 Unauthorized error, please create an issue in this Github repo.
