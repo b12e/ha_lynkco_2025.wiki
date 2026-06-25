@@ -13,3 +13,6 @@ To confirm this is the case, check the Home Assistant logs in Settings -> System
 In order to solve this, you will need to remove your car from Home Assistant and go through the login flow again by adding it again. You can do so by going to Settings -> Devices & services -> Lynk&Co -> 3 dots -> Delete, and then you can re-add Lynk&Co again as integration from the same page by going through the login flow again.
 
 If there are other logs related to the Lynk&Co integration and you don't see a 401 Unauthorized error, please create an issue in this Github repo.
+
+## My car's location isn't being updated
+Since LynkOS 1.4.0 it is possible you need to approve a 'location sharing' permission in the privacy settings of your vehicle in order for the car to send its location to Lynk&Co.
