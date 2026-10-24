@@ -1,11 +1,11 @@
-The 2025 facelift ("New") Lynk & Co 01, plug-in hybrid. This is the car the integration is developed on.
+The 2025 facelift ("New") Lynk & Co 01, plug-in hybrid, including model year 2026. This is the car the integration is developed on.
 
 | | |
 |---|---|
 | Model code | `CX11_A3` |
-| Guide types | `CX11_CORE` (Core), `CX11_MORE` (More) |
+| Guide types | `CX11_CORE`, `CX11_MORE` (model year 2025), `CX11_2026_CORE`, `CX11_2026_MORE` (model year 2026) |
 | Propulsion | PHEV |
-| Device name in Home Assistant | "Lynk & Co 01 Core (2025)" or "Lynk & Co 01 More (2025)" |
+| Device name in Home Assistant | "Lynk & Co 01 Core (2025)", "Lynk & Co 01 More (2025)", "Lynk & Co 01 Core (2026)" or "Lynk & Co 01 More (2026)" |
 
 All sensors and actions are enabled on this model. See the [[Home]] page for the status legend.
 

@@ -1,11 +1,13 @@
-The Lynk & Co 02, battery electric.
+The Lynk & Co 02, battery electric, model years 2025 and 2027.
 
 | | |
 |---|---|
 | Model code | `E335` |
-| Guide types | `E335_CORE` (Core), `E335_MORE` (More) |
+| Guide types | `E335_CORE`, `E335_MORE` (model year 2025), `E335_2027_CORE`, `E335_2027_MORE` (model year 2027) |
 | Propulsion | BEV |
-| Device name in Home Assistant | "Lynk & Co 02 Core" or "Lynk & Co 02 More" |
+| Device name in Home Assistant | "Lynk & Co 02 Core (2025)", "Lynk & Co 02 More (2025)", "Lynk & Co 02 Core (2027)" or "Lynk & Co 02 More (2027)" |
+
+The model year 2027 car is not tested yet; it gets the same features as the 2025 car until an owner reports otherwise.
 
 See the [[Home]] page for the status legend.
 
