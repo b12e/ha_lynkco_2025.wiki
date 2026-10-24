@@ -6,10 +6,10 @@ Pick the page for your car. Each page lists every sensor, entity and action with
 
 | Page | Model code | Guide types |
 |---|---|---|
-| [[Lynk & Co 01 (2025)]] | `CX11_A3` | `CX11_CORE`, `CX11_MORE` (2025), `CX11_2026_CORE`, `CX11_2026_MORE` (2026) |
+| [[Lynk & Co 01 (2025 Facelift)]] | `CX11_A3` | `CX11_CORE`, `CX11_MORE` (2025), `CX11_2026_CORE`, `CX11_2026_MORE` (2026) |
 | [[Lynk & Co 02]] | `E335` | `E335_CORE`, `E335_MORE` (2025), `E335_2027_CORE`, `E335_2027_MORE` (2027) |
 | [[Lynk & Co 08]] | `DX11` | `DX11_CORE`, `DX11_MORE` |
-| [[Lynk & Co 01 (pre-2025)]] | `CX11_A1` | `CX11_2021_HEV`, `CX11_2021_PHEV`, `CX11_2022`, `CX11_2023` |
+| [[Lynk & Co 01 (2021‐2024)]] | `CX11_A1` | `CX11_2021_HEV`, `CX11_2021_PHEV`, `CX11_2022`, `CX11_2023` |
 
 Your car's model code and guide type are shown on its device page in Home Assistant (Settings → Devices & services → Lynk & Co → your car) and in the diagnostics download. The complete list of guide types Lynk & Co knows is public: https://gw.api.lynkco.biz/mobile-app/car-guide/v1/api/v1/guide/types
 
