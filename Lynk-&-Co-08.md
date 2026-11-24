@@ -86,6 +86,8 @@ All sensors and actions are enabled on this model; several actions still await c
 | Climate | climate | Turn air conditioning on/off and set the target temperature (16-28 °C). Starting the climate can start the engine to heat or cool the cabin. Reads as off while the car blocks it (unlocked, being driven, ...) | t.b.c. |
 | Refresh data | button | Force an immediate refresh of all sensors | ✅ |
 | Update location | button | Ask the car to report a fresh position | t.b.c. |
+| Ventilate | button | Open all windows slightly to ventilate, like `lynkco.start_ventilate` (new in 2026.12.0) | t.b.c. |
+| Close windows | button | Close all windows, which also ends ventilation, like `lynkco.close_windows` (new in 2026.12.0) | t.b.c. |
 
 ## Actions
 

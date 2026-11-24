@@ -78,6 +78,8 @@ The 02 has no opening sunroof and no fuel tank, so there is no sunroof sensor an
 | Climate | climate | Turn air conditioning on/off and set the target temperature (16-28 °C). Reads as off while the car blocks it (unlocked, being driven, ...) | ✅ |
 | Refresh data | button | Force an immediate refresh of all sensors | ✅ |
 | Update location | button | Ask the car to report a fresh position | t.b.c. |
+| Ventilate | button | Open all windows slightly to ventilate, like `lynkco.start_ventilate` (new in 2026.12.0) | ✅ |
+| Close windows | button | Close all windows, which also ends ventilation, like `lynkco.close_windows` (new in 2026.12.0) | t.b.c. |
 
 ## Actions
 
