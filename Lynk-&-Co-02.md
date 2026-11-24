@@ -40,6 +40,8 @@ The 02 is electric; the API reports no fuel state and no fuel sensors are create
 | Windshield heater | Heater status | - | All |
 | Steering wheel heater | Heater status | - | More only (detected from the API) |
 
+The 02 has no engine, so the Climate engine status sensor is not created.
+
 ### Other
 | Entity | Description | Unit |
 |---|---|---|
@@ -47,8 +49,11 @@ The 02 is electric; the API reports no fuel state and no fuel sensors are create
 | Central lock | Lock state (locked/unlocked) | - |
 | Odometer | Total distance driven | km |
 | Last updated | Timestamp of last API data fetch (diagnostic, disabled by default) | - |
+| Last updated (charging) | Timestamp of last charging state update from vehicle (diagnostic, disabled by default; new in 2026.12.0) | - |
 | Last updated (climate) | Timestamp of last climate state update from vehicle (diagnostic, disabled by default) | - |
+| Last updated (doors) | Timestamp of last doors and windows update from vehicle (diagnostic, disabled by default; new in 2026.12.0) | - |
 | Last updated (location) | Timestamp of last location update from vehicle (diagnostic, disabled by default) | - |
+| Software version | The car's LynkOS version, also shown as Firmware on the device page (diagnostic, disabled by default; only when the car reports it; new in 2026.12.0) | - |
 
 ## Binary sensors
 | Entity | Device class | Notes |
@@ -57,9 +62,10 @@ The 02 is electric; the API reports no fuel state and no fuel sensors are create
 | Windows | window | On when any window is open; same four attributes |
 | Hood | door | |
 | Trunk | door | |
+| Charge flap | door | New in 2026.12.0; created when the car reports a state (not yet confirmed on the 02) |
 | Car running | running | |
 
-The 02 has no opening sunroof, so there is no sunroof sensor.
+The 02 has no opening sunroof and no fuel tank, so there is no sunroof sensor and no fuel flap sensor.
 
 ## Other entities
 | Entity | Type | Description | Status |
@@ -68,6 +74,7 @@ The 02 has no opening sunroof, so there is no sunroof sensor.
 | Door lock | lock | Lock / unlock the doors | ✅ |
 | Glovebox | lock | Lock (requires a 4-digit PIN) / unlock the glovebox | t.b.c. |
 | Charging | switch | Start / stop charging; on when the car reports it is charging | ✅ |
+| Charge limit | number | Slider to set the charge limit, with the range the car reports (new in 2026.12.0) | ✅ |
 | Climate | climate | Turn air conditioning on/off and set the target temperature (16-28 °C). Reads as off while the car blocks it (unlocked, being driven, ...) | ✅ |
 | Refresh data | button | Force an immediate refresh of all sensors | ✅ |
 | Update location | button | Ask the car to report a fresh position | t.b.c. |
@@ -92,7 +99,7 @@ All actions accept an optional `vin` parameter; with one car configured it is de
 | `lynkco.start_conditioning` | Start air conditioning | `temp` (16-28, °C) | ✅ |
 | `lynkco.stop_conditioning` | Stop air conditioning | | ✅ |
 | `lynkco.start_ventilate` | Open all windows slightly to ventilate | | ✅ |
-| `lynkco.stop_ventilate` | Close the ventilation windows | | ✅ |
+| `lynkco.close_windows` | Close all windows; this is also how ventilation is ended. Replaces `lynkco.stop_ventilate` from 2026.12.0 | | t.b.c. |
 | `lynkco.start_heaters` | Start heaters | `heaters` (list of zones, see below) | t.b.c. |
 | `lynkco.stop_heaters` | Stop heaters | `heaters` (list of zones) | t.b.c. |
 | `lynkco.lock_glovebox` | Lock the glovebox | `pin` (4 digits) | t.b.c. |
@@ -112,4 +119,5 @@ Heaters require the climate system to be active first (`start_conditioning` befo
 
 ## Notes
 - Most actions only work while the car is locked and the key is not inside the vehicle.
+- `lynkco.start_ventilate` is refused while the car is already ventilating. `lynkco.close_windows` is always sent, whatever the car last reported.
 - Please confirm the t.b.c. entries through a [model report](https://github.com/b12e/ha_lynkco_2025/issues/new?template=model_report.yml) once you have tested them.

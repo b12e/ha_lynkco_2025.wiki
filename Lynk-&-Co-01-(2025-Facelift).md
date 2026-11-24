@@ -28,8 +28,8 @@ All sensors and actions are enabled on this model. See the [[Home]] page for the
 | Entity | Description | Unit |
 |---|---|---|
 | Average fuel consumption | Average fuel consumption | L/100km |
-| Fuel level | Remaining fuel | % |
-| Fuel level (liters) | Remaining fuel in liters (capacity × percentage) | L |
+| Fuel level | Remaining fuel in liters (capacity × percentage) | L |
+| Fuel percentage | Remaining fuel | % |
 | Fuel range | Remaining fuel range | km |
 | Fuel type | Fuel type | - |
 | Tank capacity | Fuel tank capacity | L |
@@ -38,6 +38,7 @@ All sensors and actions are enabled on this model. See the [[Home]] page for the
 | Entity | Description | Unit | Availability |
 |---|---|---|---|
 | Climate status | HVAC state | - | All |
+| Climate engine status | Whether the engine runs for the climate. While the climate is active: `started` / `not_started`. While it is off: `will_start` / `will_not_start`, the car's forecast for the next start. Unknown while the car is driven (new in 2026.12.0) | - | All |
 | Interior temperature | Current cabin temperature | °C | All |
 | Target temperature | HVAC target temperature | °C | All |
 | Front left seat heater | Heater status (active/inactive/disabled) | - | All |
@@ -54,9 +55,12 @@ The 01 has no rear seat heaters, so those sensors are not created.
 | Central lock | Lock state (locked/unlocked) | - |
 | Odometer | Total distance driven | km |
 | Last updated | Timestamp of last API data fetch (diagnostic, disabled by default) | - |
+| Last updated (charging) | Timestamp of last charging state update from vehicle (diagnostic, disabled by default; new in 2026.12.0) | - |
 | Last updated (climate) | Timestamp of last climate state update from vehicle (diagnostic, disabled by default) | - |
+| Last updated (doors) | Timestamp of last doors and windows update from vehicle (diagnostic, disabled by default; new in 2026.12.0) | - |
 | Last updated (fuel) | Timestamp of last fuel state update from vehicle (diagnostic, disabled by default) | - |
 | Last updated (location) | Timestamp of last location update from vehicle (diagnostic, disabled by default) | - |
+| Software version | The car's LynkOS version, also shown as Firmware on the device page (diagnostic, disabled by default; only when the car reports it; new in 2026.12.0) | - |
 
 ## Binary sensors
 | Entity | Device class | Notes |
@@ -66,7 +70,10 @@ The 01 has no rear seat heaters, so those sensors are not created.
 | Sunroof | window | |
 | Hood | door | |
 | Trunk | door | |
+| Fuel flap | door | New in 2026.12.0 |
 | Car running | running | |
+
+The 01 does not report a state for its charge flap, so no Charge flap sensor is created.
 
 ## Other entities
 | Entity | Type | Description |
@@ -75,6 +82,7 @@ The 01 has no rear seat heaters, so those sensors are not created.
 | Door lock | lock | Lock / unlock the doors |
 | Glovebox | lock | Lock (requires a 4-digit PIN) / unlock the glovebox |
 | Charging | switch | Start / stop charging; on when the car reports it is charging |
+| Charge limit | number | Slider to set the charge limit, with the range the car reports (new in 2026.12.0) |
 | Climate | climate | Turn air conditioning on/off and set the target temperature (16-28 °C). Starting the climate can start the engine to heat or cool the cabin. Reads as off while the car blocks it (unlocked, being driven, ...) |
 | Refresh data | button | Force an immediate refresh of all sensors |
 | Update location | button | Ask the car to report a fresh position (it answers within a few seconds, even when parked) |
@@ -99,7 +107,7 @@ All actions accept an optional `vin` parameter; with one car configured it is de
 | `lynkco.start_conditioning` | Start air conditioning | `temp` (16-28, °C) | ✅ |
 | `lynkco.stop_conditioning` | Stop air conditioning | | ✅ |
 | `lynkco.start_ventilate` | Open all windows slightly to ventilate | | ✅ |
-| `lynkco.stop_ventilate` | Close the ventilation windows | | ✅ |
+| `lynkco.close_windows` | Close all windows; this is also how ventilation is ended. Replaces `lynkco.stop_ventilate` from 2026.12.0 | | ✅ |
 | `lynkco.start_heaters` | Start heaters | `heaters` (list of zones, see below) | ✅ |
 | `lynkco.stop_heaters` | Stop heaters | `heaters` (list of zones) | ✅ |
 | `lynkco.lock_glovebox` | Lock the glovebox | `pin` (4 digits) | ✅ |
@@ -121,4 +129,5 @@ Zones the car does not have are rejected with an error; the integration cannot a
 
 ## Notes
 - Most actions only work while the car is locked and the key is not inside the vehicle.
+- `lynkco.start_ventilate` is refused while the car is already ventilating. `lynkco.close_windows` is always sent, whatever the car last reported.
 - Glovebox locking/unlocking appears to be possible only while the car is unlocked (needs confirmation): the API accepts the command when locked, but the glovebox does not react.
